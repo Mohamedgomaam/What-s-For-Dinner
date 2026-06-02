@@ -1,0 +1,825 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>What's For Dinner</title>
+    <link rel="icon" href="./images/favicon.png" />
+    <link rel="stylesheet" href="./css/all.min.css" />
+    <link rel="stylesheet" href="./css/media.css" />
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Exo:ital,wght@0,100..900;1,100..900&family=Google+Sans+Flex:opsz,wght@6..144,1..1000&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+
+  <body>
+    <header>
+      <nav
+        class="navbar px-4 py-3 navbar-expand-lg shadow-sm bg-white w-100 z-2 mx-auto"
+        style="border: 1px solid var(--color-orange-100)"
+      >
+        <div class="container-fluid" style="max-width: 80rem">
+          <div class="d-flex gap-2">
+            <div
+              class="rounded-5 bg-danger d-flex justify-content-center align-items-center"
+              style="
+                width: calc(0.25rem * 12);
+                height: calc(0.25rem * 12);
+                background-image: linear-gradient(
+                  var(--color-orange-500),
+                  var(--color-red-500)
+                );
+              "
+            >
+              <i
+                class="fa-solid fa-utensils"
+                style="color: white; font-size: 1.25rem"
+              ></i>
+            </div>
+            <div>
+              <h1 class="fw-bold fs-4">What's For Dinner</h1>
+              <p style="font-size: 0.875rem; color: var(--color-gray-500)">
+                Your daily meal inspiration
+              </p>
+            </div>
+          </div>
+
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbarNav"
+            aria-controls="navbarNav"
+            aria-expanded="false"
+            aria-label="Toggle navigation"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div
+            class="collapse navbar-collapse position-relative mt-3 pt-3 pt-lg-0 mt-lg-0"
+            id="navbarNav"
+            style="flex-grow: 0"
+          >
+            <ul class="navbar-nav align-items-lg-center">
+              <li class="nav-item me-4 mb-3 mb-lg-0 d-flex align-items-center">
+                <i class="fa-solid fa-bookmark fs-5 me-2 me-lg-0"></i>
+                <p class="d-lg-none">Saved Recipes</p>
+              </li>
+              <li class="nav-item me-4 mb-3 mb-lg-0 d-flex align-items-center">
+                <i class="fa-solid fa-clock-rotate-left fs-5 me-2 me-lg-0"></i>
+                <p class="d-lg-none">Recent</p>
+              </li>
+              <li class="nav-item me-4 mb-3 mb-lg-0 d-flex align-items-center">
+                <i class="fa-solid fa-gear fs-5 me-2 me-lg-0"></i>
+                <p class="d-lg-none">Settings</p>
+              </li>
+              <li class="nav-item d-flex align-items-center">
+                <div
+                  class="rounded-circle overflow-hidden me-2 me-lg-0"
+                  style="
+                    width: calc(0.25rem * 10);
+                    height: calc(0.25rem * 10);
+                    border: 2px solid var(--color-orange-300);
+                  "
+                >
+                  <img class="w-100" src="./images/avatar-4.jpg" alt="" />
+                </div>
+                <p class="d-lg-none">Profile</p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main
+      style="
+        padding: calc(var(--spacing) * 8) calc(var(--spacing) * 6);
+        max-width: 80rem;
+      "
+      class="mx-auto"
+    >
+      <section
+        class="bg-white overflow-hidden"
+        style="
+          border: 1px solid var(--color-orange-100);
+          border-radius: 1.5rem;
+          margin-bottom: calc(0.25rem * 8);
+        "
+      >
+        <div class="content-holder">
+          <div class="left h-100 position-relative">
+            <img
+              class="w-100 h-100 object-fit-cover"
+              id="imageHoldd"
+              src="./images/photo-1546793665-c74683f339c1.avif"
+              alt=""
+            />
+            <div
+              class="bg-white px-3 py-2 position-absolute rounded-pill"
+              style="left: calc(0.25rem * 6); top: calc(0.25rem * 6)"
+            >
+              <div class="d-flex align-items-center">
+                <i
+                  class="fa-solid fa-star me-2"
+                  style="color: var(--color-yellow-400)"
+                ></i>
+                <span
+                  class="me-2"
+                  style="color: var(--color-gray-900); font-weight: 600"
+                  id="avgRati"
+                >
+                  4.4
+                </span>
+                <span
+                  style="font-size: 0.875rem; color: var(--color-gray-500)"
+                  id="avgReview"
+                >
+                  (198 reviews)
+                </span>
+              </div>
+            </div>
+            <div
+              class="bg-white p-lg-4 p-3 position-absolute"
+              style="
+                left: calc(0.25rem * 6);
+                right: calc(0.25rem * 6);
+                bottom: calc(0.25rem * 6);
+                border-radius: 1rem;
+              "
+            >
+              <div class="container-fluid p-0">
+                <div class="row g-2">
+                  <div class="col-4">
+                    <div>
+                      <div
+                        class="d-flex flex-column justify-content-center align-items-center"
+                      >
+                        <i
+                          class="fa-solid fa-clock fs-4"
+                          style="color: var(--color-orange-500)"
+                        ></i>
+                        <p
+                          style="
+                            color: var(--color-gray-500);
+                            font-size: 0.875rem;
+                          "
+                        >
+                          Prep Time
+                        </p>
+                        <p
+                          style="
+                            color: var(--color-gray-900);
+                            font-size: 1rem;
+                            font-weight: 700;
+                          "
+                          id="prTime"
+                        >
+                          15 min
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-4">
+                    <div>
+                      <div
+                        class="d-flex flex-column justify-content-center align-items-center"
+                      >
+                        <i
+                          class="fa-solid fa-fire-burner fs-4"
+                          style="color: var(--color-red-500)"
+                        ></i>
+                        <p
+                          style="
+                            color: var(--color-gray-500);
+                            font-size: 0.875rem;
+                          "
+                        >
+                          Cook Time
+                        </p>
+                        <p
+                          style="
+                            color: var(--color-gray-900);
+                            font-size: 1rem;
+                            font-weight: 700;
+                          "
+                          id="coTime"
+                        >
+                          0 min
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="col-4">
+                    <div>
+                      <div
+                        class="d-flex flex-column justify-content-center align-items-center"
+                      >
+                        <i
+                          class="fa-solid fa-users fs-4"
+                          style="color: var(--color-blue-500)"
+                        ></i>
+                        <p
+                          style="
+                            color: var(--color-gray-500);
+                            font-size: 0.875rem;
+                          "
+                        >
+                          Servings
+                        </p>
+                        <p
+                          style="
+                            color: var(--color-gray-900);
+                            font-size: 1rem;
+                            font-weight: 700;
+                          "
+                          id="pepServing"
+                        >
+                          2 people
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="right overflow-auto">
+            <div class="d-flex justify-content-between mb-4">
+              <div>
+                <div style="margin-bottom: calc(0.25rem * 3)">
+                  <span class="ty" id="diffhO">Easy</span>
+                  <span class="ty ty2" id="cathO">Mediterranean</span>
+                </div>
+                <h2 class="ft" id="foodName">Caesar Salad</h2>
+                <p
+                  style="font-size: 1.125rem; color: var(--color-gray-600)"
+                  id="desoH"
+                >
+                  Classic salad with crispy romaine and creamy dressing
+                </p>
+              </div>
+              <div class="d-flex align-items-center">
+                <button class="border-0 rounded-3 bt-info-2 me-2">
+                  <i class="fa-solid fa-bookmark"></i>
+                </button>
+                <button class="border-0 rounded-3 bt-info-2">
+                  <i class="fa-solid fa-share-nodes"></i>
+                </button>
+              </div>
+            </div>
+
+            <div class="warrrrrrning-mess-hiden d-none" id="warOh">
+              <i
+                class="fa-solid fa-triangle-exclamation me-3 fs-4"
+                style="color: var(--color-red-500)"
+              ></i>
+              <div>
+                <p style="color: var(--color-red-800); font-weight: 600">
+                  Extended Preparation Time
+                </p>
+                <p style="color: var(--color-red-600); font-size: 0.875rem">
+                  This recipe requires more than 45 minutes to prepare. Plan
+                  accordingly!
+                </p>
+              </div>
+            </div>
+
+            <nav>
+              <div
+                class="nav nav-underline gap-0 border-bottom border-1 pb-4 mb-4"
+                id="nav-tab"
+                role="tablist"
+              >
+                <button
+                  class="nav-link active w-25 border-0"
+                  id="nav-Ingredients-tab"
+                  data-bs-toggle="tab"
+                  data-bs-target="#nav-Ingredients"
+                  type="button"
+                  role="tab"
+                  aria-controls="nav-Ingredients"
+                  aria-selected="true"
+                >
+                  <i class="fa-solid fa-list-check me-2"></i>
+                  Ingredients
+                </button>
+                <button
+                  class="nav-link w-25 border-0"
+                  id="nav-Instructions-tab"
+                  data-bs-toggle="tab"
+                  data-bs-target="#nav-Instructions"
+                  type="button"
+                  role="tab"
+                  aria-controls="nav-Instructions"
+                  aria-selected="false"
+                >
+                  <i class="fa-solid fa-book-open me-2"></i>
+                  Instructions
+                </button>
+                <button
+                  class="nav-link w-25 border-0"
+                  id="nav-Nutrition-tab"
+                  data-bs-toggle="tab"
+                  data-bs-target="#nav-Nutrition"
+                  type="button"
+                  role="tab"
+                  aria-controls="nav-Nutrition"
+                  aria-selected="false"
+                >
+                  <i class="fa-solid fa-chart-pie me-2"></i>
+                  Nutrition
+                </button>
+                <button
+                  class="nav-link w-25 border-0"
+                  id="nav-chef-tab"
+                  data-bs-toggle="tab"
+                  data-bs-target="#nav-chef"
+                  type="button"
+                  role="tab"
+                  aria-controls="nav-chef"
+                  aria-selected="false"
+                >
+                  <i class="fa-solid fa-lightbulb me-2"></i>
+                  Chef's Tips
+                </button>
+              </div>
+            </nav>
+            <div class="tab-content" id="nav-tabContent-Ingredients">
+              <div
+                class="tab-pane fade show active"
+                id="nav-Ingredients"
+                role="tabpanel"
+                aria-labelledby="nav-Ingredients-tab"
+                tabindex="0"
+                style="height: 350px"
+              >
+                <div class="Ingredients-holder">
+                  <ul class="nut-ul-ui" id="IngredienthOO">
+                    <li class="d-flex gap-3">
+                      <div class="ul-li-ing-counter">1</div>
+                      <p>1 large romaine lettuce</p>
+                    </li>
+                    <li class="d-flex gap-3">
+                      <div class="ul-li-ing-counter">2</div>
+                      <p>1/2 cup Caesar dressing</p>
+                    </li>
+                    <li class="d-flex gap-3">
+                      <div class="ul-li-ing-counter">3</div>
+                      <p>1/2 cup parmesan cheese, shaved</p>
+                    </li>
+                    <li class="d-flex gap-3">
+                      <div class="ul-li-ing-counter">4</div>
+                      <p>1 cup croutons</p>
+                    </li>
+                    <li class="d-flex gap-3">
+                      <div class="ul-li-ing-counter">5</div>
+                      <p>2 anchovy fillets (optional)</p>
+                    </li>
+                    <li class="d-flex gap-3">
+                      <div class="ul-li-ing-counter">6</div>
+                      <p>Lemon wedges</p>
+                    </li>
+                    <li class="d-flex gap-3">
+                      <div class="ul-li-ing-counter">7</div>
+                      <p>Black pepper</p>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              <div
+                class="tab-pane fade Instructions-holderr"
+                id="nav-Instructions"
+                role="tabpanel"
+                aria-labelledby="nav-Instructions-tab"
+                tabindex="0"
+              >
+                <ul class="inst-ul-ui" id="instructionhOO">
+                  <li class="d-flex gap-3 align-items-center">
+                    <div class="Instructions-numb-holder">1</div>
+                    <p>
+                      Wash and dry romaine lettuce thoroughly. Tear into
+                      bite-sized pieces.
+                    </p>
+                  </li>
+                  <li class="d-flex gap-3 align-items-center">
+                    <div class="Instructions-numb-holder">2</div>
+                    <p>Place lettuce in a large salad bowl.</p>
+                  </li>
+                  <li class="d-flex gap-3 align-items-center">
+                    <div class="Instructions-numb-holder">3</div>
+                    <p>Add Caesar dressing and toss until evenly coated.</p>
+                  </li>
+                  <li class="d-flex gap-3 align-items-center">
+                    <div class="Instructions-numb-holder">4</div>
+                    <p>
+                      Add croutons and half the parmesan cheese. Toss gently.
+                    </p>
+                  </li>
+                  <li class="d-flex gap-3 align-items-center">
+                    <div class="Instructions-numb-holder">5</div>
+                    <p>
+                      Top with remaining parmesan shavings and anchovies if
+                      using.
+                    </p>
+                  </li>
+                  <li class="d-flex gap-3 align-items-center">
+                    <div class="Instructions-numb-holder">6</div>
+                    <p>
+                      Serve immediately with lemon wedges and fresh black
+                      pepper.
+                    </p>
+                  </li>
+                </ul>
+              </div>
+              <div
+                class="tab-pane fade overflow-auto"
+                id="nav-Nutrition"
+                role="tabpanel"
+                aria-labelledby="nav-Nutrition-tab"
+                tabindex="0"
+                style="height: 350px"
+              >
+                <div class="container-fluid">
+                  <div class="row g-3">
+                    <div class="col-12 col-lg-6">
+                      <div
+                        class="d-flex justify-content-between align-items-center"
+                        style="
+                          padding: calc(0.25rem * 4);
+                          background-color: var(--color-gray-50);
+                          border-radius: 0.75rem;
+                        "
+                      >
+                        <div class="d-flex align-items-center">
+                          <div
+                            class="d-flex justify-content-center align-items-center"
+                            style="
+                              width: calc(0.25rem * 10);
+                              height: calc(0.25rem * 10);
+                              background-color: var(--color-orange-100);
+                              border-radius: 0.5rem;
+                              margin-right: calc(0.25rem * 3);
+                            "
+                          >
+                            <i
+                              class="fa-solid fa-fire"
+                              style="color: var(--color-orange-600)"
+                            ></i>
+                          </div>
+                          <p
+                            style="
+                              color: var(--color-gray-700);
+                              font-weight: 500;
+                            "
+                          >
+                            Calories
+                          </p>
+                        </div>
+                        <div
+                          style="
+                            font-weight: 700;
+                            color: var(--color-gray-900);
+                            font-size: 1.25rem;
+                          "
+                          id="totCalc"
+                        >
+                          320 kcal
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-12 col-lg-6">
+                      <div
+                        class="d-flex justify-content-between align-items-center"
+                        style="
+                          padding: calc(0.25rem * 4);
+                          background-color: var(--color-gray-50);
+                          border-radius: 0.75rem;
+                        "
+                      >
+                        <div class="d-flex align-items-center">
+                          <div
+                            class="d-flex justify-content-center align-items-center"
+                            style="
+                              width: calc(0.25rem * 10);
+                              height: calc(0.25rem * 10);
+                              background-color: var(--color-blue-100);
+                              border-radius: 0.5rem;
+                              margin-right: calc(0.25rem * 3);
+                            "
+                          >
+                            <i
+                              class="fa-solid fa-dumbbell"
+                              style="color: var(--color-blue-600)"
+                            ></i>
+                          </div>
+                          <p
+                            style="
+                              color: var(--color-gray-700);
+                              font-weight: 500;
+                            "
+                          >
+                            Protein
+                          </p>
+                        </div>
+                        <div
+                          style="
+                            font-weight: 700;
+                            color: var(--color-gray-900);
+                            font-size: 1.25rem;
+                          "
+                          id="proTotal"
+                        >
+                          12g
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-12 col-lg-6">
+                      <div
+                        class="d-flex justify-content-between align-items-center"
+                        style="
+                          padding: calc(0.25rem * 4);
+                          background-color: var(--color-gray-50);
+                          border-radius: 0.75rem;
+                        "
+                      >
+                        <div class="d-flex align-items-center">
+                          <div
+                            class="d-flex justify-content-center align-items-center"
+                            style="
+                              width: calc(0.25rem * 10);
+                              height: calc(0.25rem * 10);
+                              background-color: var(--color-yellow-100);
+                              border-radius: 0.5rem;
+                              margin-right: calc(0.25rem * 3);
+                            "
+                          >
+                            <i
+                              class="fa-solid fa-wheat-awn"
+                              style="color: var(--color-yellow-600)"
+                            ></i>
+                          </div>
+                          <p
+                            style="
+                              color: var(--color-gray-700);
+                              font-weight: 500;
+                            "
+                          >
+                            Carbohydrates
+                          </p>
+                        </div>
+                        <div
+                          style="
+                            font-weight: 700;
+                            color: var(--color-gray-900);
+                            font-size: 1.25rem;
+                          "
+                          id="totalCarb"
+                        >
+                          18g
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-12 col-lg-6">
+                      <div
+                        class="d-flex justify-content-between align-items-center"
+                        style="
+                          padding: calc(0.25rem * 4);
+                          background-color: var(--color-gray-50);
+                          border-radius: 0.75rem;
+                        "
+                      >
+                        <div class="d-flex align-items-center">
+                          <div
+                            class="d-flex justify-content-center align-items-center"
+                            style="
+                              width: calc(0.25rem * 10);
+                              height: calc(0.25rem * 10);
+                              background-color: var(--color-red-100);
+                              border-radius: 0.5rem;
+                              margin-right: calc(0.25rem * 3);
+                            "
+                          >
+                            <i
+                              class="fa-solid fa-droplet"
+                              style="color: var(--color-red-600)"
+                            ></i>
+                          </div>
+                          <p
+                            style="
+                              color: var(--color-gray-700);
+                              font-weight: 500;
+                            "
+                          >
+                            Fat
+                          </p>
+                        </div>
+                        <div
+                          style="
+                            font-weight: 700;
+                            color: var(--color-gray-900);
+                            font-size: 1.25rem;
+                          "
+                          id="totalFat"
+                        >
+                          22g
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-12 col-lg-6">
+                      <div
+                        class="d-flex justify-content-between align-items-center"
+                        style="
+                          padding: calc(0.25rem * 4);
+                          background-color: var(--color-gray-50);
+                          border-radius: 0.75rem;
+                        "
+                      >
+                        <div class="d-flex align-items-center">
+                          <div
+                            class="d-flex justify-content-center align-items-center"
+                            style="
+                              width: calc(0.25rem * 10);
+                              height: calc(0.25rem * 10);
+                              background-color: var(--color-green-100);
+                              border-radius: 0.5rem;
+                              margin-right: calc(0.25rem * 3);
+                            "
+                          >
+                            <i
+                              class="fa-solid fa-seedling"
+                              style="color: var(--color-green-600)"
+                            ></i>
+                          </div>
+                          <p
+                            style="
+                              color: var(--color-gray-700);
+                              font-weight: 500;
+                            "
+                          >
+                            Fiber
+                          </p>
+                        </div>
+                        <div
+                          style="
+                            font-weight: 700;
+                            color: var(--color-gray-900);
+                            font-size: 1.25rem;
+                          "
+                          id="totalFiber"
+                        >
+                          3g
+                        </div>
+                      </div>
+                    </div>
+                    <div class="col-12 col-lg-6">
+                      <div
+                        class="d-flex justify-content-between align-items-center"
+                        style="
+                          padding: calc(0.25rem * 4);
+                          background-color: var(--color-gray-50);
+                          border-radius: 0.75rem;
+                        "
+                      >
+                        <div class="d-flex align-items-center">
+                          <div
+                            class="d-flex justify-content-center align-items-center"
+                            style="
+                              width: calc(0.25rem * 10);
+                              height: calc(0.25rem * 10);
+                              background-color: var(--color-pink-100);
+                              border-radius: 0.5rem;
+                              margin-right: calc(0.25rem * 3);
+                            "
+                          >
+                            <i
+                              class="fa-solid fa-cube"
+                              style="color: var(--color-pink-600)"
+                            ></i>
+                          </div>
+                          <p
+                            style="
+                              color: var(--color-gray-700);
+                              font-weight: 500;
+                            "
+                          >
+                            Sodium
+                          </p>
+                        </div>
+                        <div
+                          style="
+                            font-weight: 700;
+                            color: var(--color-gray-900);
+                            font-size: 1.25rem;
+                          "
+                          id="totalSodu"
+                        >
+                          680mg
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div
+                class="tab-pane fade overflow-auto"
+                id="nav-chef"
+                role="tabpanel"
+                aria-labelledby="nav-chef-tab"
+                tabindex="0"
+                style="height: 350px"
+              >
+                <ul class="chef-ul-ui" id="allTips">
+                  <li class="d-flex align-items-center gap-3">
+                    <i
+                      class="fa-solid fa-circle-check fs-3"
+                      style="color: var(--color-amber-600)"
+                    ></i>
+                    <p
+                      style="
+                        color: var(--color-gray-700);
+                        font-weight: 500;
+                        font-size: 1rem;
+                      "
+                    >
+                      Lorem ipsum dolor sit amet.
+                    </p>
+                  </li>
+                  <li class="d-flex align-items-center gap-3">
+                    <i
+                      class="fa-solid fa-circle-check fs-3"
+                      style="color: var(--color-amber-600)"
+                    ></i>
+                    <p
+                      style="
+                        color: var(--color-gray-700);
+                        font-weight: 500;
+                        font-size: 1rem;
+                      "
+                    >
+                      Make homemade croutons for better flavor
+                    </p>
+                  </li>
+                  <li class="d-flex align-items-center gap-3">
+                    <i
+                      class="fa-solid fa-circle-check fs-3"
+                      style="color: var(--color-amber-600)"
+                    ></i>
+                    <p
+                      style="
+                        color: var(--color-gray-700);
+                        font-weight: 500;
+                        font-size: 1rem;
+                      "
+                    >
+                      Add grilled chicken for a complete meal
+                    </p>
+                  </li>
+                  <li class="d-flex align-items-center gap-3">
+                    <i
+                      class="fa-solid fa-circle-check fs-3"
+                      style="color: var(--color-amber-600)"
+                    ></i>
+                    <p
+                      style="
+                        color: var(--color-gray-700);
+                        font-weight: 500;
+                        font-size: 1rem;
+                      "
+                    >
+                      Don't dress salad until ready to serve
+                    </p>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="border-top border-2 mt-5 pt-4">
+              <button
+                class="change-button-ui shadow-lg border-0"
+                onclick="randomRecipe()"
+              >
+                <i class="fa-solid fa-rotate me-2"></i>
+                Try Another Recipe
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="./js/index.js"></script>
+  </body>
+</html>
